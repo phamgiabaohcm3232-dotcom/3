@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VÔ HẠN VỖ TAY — 3D Horror</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════════ MENU CHÍNH ══════════ -->
+<div id="mainMenu">
+  <h1>VÔ HẠN VỖ TAY</h1>
+  <p class="subtitle">Đêm kinh hoàng tại Trường THPT — Lén lút · Giải đố · Sinh tồn</p>
+
+  <div class="diff-btns">
+    <button class="diff-btn" data-d="easy" onclick="selectDifficulty('easy')">DỄ</button>
+    <button class="diff-btn active" data-d="normal" onclick="selectDifficulty('normal')">THƯỜNG</button>
+    <button class="diff-btn" data-d="hard" onclick="selectDifficulty('hard')">KHÓ</button>
+  </div>
+
+  <button class="main-btn" onclick="startGame()">▶ BẮT ĐẦU (từ Cảnh 1)</button>
+  <button class="main-btn secondary" onclick="startDirectlyAtScene5()">⚡ Vào thẳng Cảnh 5 (Sinh tồn)</button>
+
+  <div class="hint-block">
+    <strong>Điều khiển:</strong> WASD di chuyển · Shift chạy · C bấm 1 lần cúi/bò · E tương tác · Q sơ cứu · <b>Chuột PHẢI</b> dùi cui điện · Tab sổ tay · Chuột trái khóa chuột
+  </div>
+</div>
+
+<!-- ══════════ HUD ══════════ -->
+<div id="hud" class="hidden">
+  <div id="objective"></div>
+
+  <div class="bar-wrap left-top">
+    <div class="bar-label">THỂ LỰC</div>
+    <div class="bar-outer"><div id="staminaBar" class="bar-fill green"></div></div>
+    <div class="bar-label" style="margin-top:6px;">TIẾNG ĐỘNG</div>
+    <div class="bar-outer"><div id="noiseBar" class="bar-fill orange"></div></div>
+  </div>
+
+  <div id="status">
+    <span id="stCrouch" class="badge off">🤏 CÚI</span>
+    <span id="stHidden" class="badge off">🫥 ẨN</span>
+    <span id="stTrap" class="badge off">⚠ BẪY <span id="trapTimer">0</span>s</span>
+    <span id="stExposed" class="badge off">🔴 LỘ</span>
+  </div>
+
+  <div id="compass">
+    <div id="compassArrow">▲</div>
+  </div>
+
+  <div id="batonWrap">
+    <div id="batonText">SẴN SÀNG</div>
+    <div class="bar-outer small"><div id="batonBar" class="bar-fill cyan"></div></div>
+  </div>
+
+  <div id="inv">
+    <div id="slot0" class="slot"></div>
+    <div id="slot1" class="slot"></div>
+    <div id="slot2" class="slot"></div>
+    <div id="slot3" class="slot"></div>
+  </div>
+
+  <div id="notebook" class="collapsed">
+    <h3>📒 SỔ TAY MANH MỐI</h3>
+    <div id="notesList"></div>
+    <div class="notebook-hint">[Tab] thu gọn/mở rộng</div>
+  </div>
+
+  <div id="prompt"></div>
+  <div id="message"></div>
+  <div id="vignette"></div>
+</div>
+
+<!-- ══════════ CUTSCENE ══════════ -->
+<div id="cutscene" class="hidden">
+  <div class="dialog-box">
+    <div id="dialogName"></div>
+    <div id="dialogText"></div>
+    <div class="dialog-hint">[Space] tiếp tục</div>
+  </div>
+</div>
+
+<!-- ══════════ MÁY TÍNH ══════════ -->
+<div id="computerModal" class="hidden">
+  <div class="modal-content">
+    <h2>💻 MÁY TÍNH THƯ VIỆN</h2>
+    <p id="computerHint"></p>
+    <input id="computerInput" type="text" maxlength="4" inputmode="numeric" autocomplete="off">
+    <div id="computerError"></div>
+    <div class="modal-btns">
+      <button onclick="submitComputerPassword()">GỬI</button>
+      <button class="secondary" onclick="closeComputerModal()">ĐÓNG</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ KẾT THÚC ══════════ -->
+<div id="endScreen" class="hidden">
+  <h1 id="endTitle"></h1>
+  <p id="endText"></p>
+  <button onclick="retryGame()">↻ CHƠI LẠI</button>
+</div>
+
+<!-- ══════════ HIỆU ỨNG ══════════ -->
+<div id="flashOverlay"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
